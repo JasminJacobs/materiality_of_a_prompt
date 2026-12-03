@@ -126,7 +126,12 @@ button, select { font: inherit; color: inherit; }
   text-shadow: 0 0 14px #fff, 0 0 30px var(--unknown);
   transform: scale(1.08);
 }
-body.intro #caption { width: calc(654 * var(--ux)); }
+/* the intro text is big on desktop (mobile keeps it small, see the end of this file) */
+body.intro #caption {
+  width: calc(654 * var(--ux));
+  font-size: calc(34.544 * var(--u));
+  line-height: calc(34.1 * var(--u));
+}
 .cap-u { color: var(--unknown); }
 .cap-n { color: var(--nodata); }
 /* [[words]] in a caption, outlined like the chip they belong to */
