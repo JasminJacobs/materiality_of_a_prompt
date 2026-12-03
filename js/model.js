@@ -77,7 +77,7 @@ function dataCentrePath(hub, dc) {
     segs, land, sea, totalKm: land + sea,
     pts, cum: cumulativeLength(pts),
     keys: pts.map((_, i) => i),
-    sched: schedule(segs.map(s => s.km), { back: true })   // out to the data centre and back to Europe
+    sched: schedule(segs.map(s => s.km), { back: true, pace: FLIGHT_PACE })   // out to the data centre and back to Europe
   };
 }
 
@@ -135,7 +135,8 @@ const easeInOutQuint = t => t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 *
 const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
 
 const PACE = 1.7;               // the ghost's pace: seconds are multiplied by this
-const JUMP_PACE = PACE * 1.85;  // stages 1 and 3 (the comet) jump slower than the sober stage 2
+const JUMP_PACE = PACE * 1.85;  // stage 1: the comet jumps slower than the sober stage 2
+const FLIGHT_PACE = PACE;       // stage 3: the long flights, at the pace of stage 2
 const PAUSE_ON_HOP = 0.14;
 const PAUSE_AT_TURN = 0.35;     // before turning back
 const hopDur = km => 0.55 + 0.32 * Math.log10(1 + Math.max(0, km));
@@ -143,7 +144,8 @@ const hopDur = km => 0.55 + 0.32 * Math.log10(1 + Math.max(0, km));
 // km: length of each leg. Returns { legs: [{ i, back, t0, d, km }], total, outKm }
 //   back    after the last hop, jump the same way back
 //   linear  one steady speed over the whole route, no pauses on the hops (stage 2)
-function schedule(km, { back = false, linear = false } = {}) {
+//   pace    seconds are multiplied by this (default JUMP_PACE)
+function schedule(km, { back = false, linear = false, pace = JUMP_PACE } = {}) {
   const legs = [];
   let t = 0;
 
@@ -158,7 +160,7 @@ function schedule(km, { back = false, linear = false } = {}) {
   }
 
   const jump = (k, i, isBack) => {
-    const d = hopDur(k) * JUMP_PACE;
+    const d = hopDur(k) * pace;
     legs.push({ i, back: isBack, t0: t, d, km: k });
     t += d + PAUSE_ON_HOP;
   };

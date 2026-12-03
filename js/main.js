@@ -19,7 +19,7 @@ function update(restartAt) {
   if (restartAt !== undefined) goScene(restartAt, !reduceMotion);
   if (keep) {
     const i = cues.findIndex(c => c.id === keep);
-    if (i >= 0) { cueIdx = i; readLeft = 0; }
+    if (i >= 0) { cueIdx = i; markRead(); }
   }
 }
 
@@ -51,7 +51,7 @@ function restartIntro() {
   introOn = !reduceMotion;
   state.t = 0;
   buildCues();
-  cueIdx = 0; readLeft = 0; captionNow = ""; rejoin = null;
+  cueIdx = 0; captionNow = ""; rejoin = null;
   cam = switzerlandCam();
   syncUI();
 }
@@ -94,7 +94,7 @@ function frame(now) {
 
 function advance(dt) {
   if (!stepCues(dt)) state.t += dt;
-  const stillReading = cueIdx < cues.length || readLeft > 0;
+  const stillReading = cueIdx < cues.length || !isRead();
   if (stillReading) return;
   if (state.t < sceneDur[state.scene] + (state.scene < 2 ? HOLD : 0)) return;
 

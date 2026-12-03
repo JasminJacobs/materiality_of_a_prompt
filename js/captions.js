@@ -92,5 +92,3 @@ const plainText = t => t.replace(/\[\[|\]\]|⟦[un]:|⟧/g, "");
 const READ_WORDS_PER_SECOND = 4.6;
 // how long the animation waits for a caption to be read
 const readTime = t => Math.max(2, 0.6 + plainText(t).split(/\s+/).filter(Boolean).length / READ_WORDS_PER_SECOND);
-// the intro texts wait longer, so the arrows get used
-const introReadTime = t => (1.4 + plainText(t).split(/\s+/).length / 3.3) * 2 + 8;

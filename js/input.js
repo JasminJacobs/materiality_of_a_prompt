@@ -176,7 +176,7 @@ function sendFromSquare() {
     const i = cues.findIndex(c => c.t >= GHOST_START[0] - 0.001);
     if (i >= 0) { captionNow = cueText(cues[i]); cueIdx = i + 1; }
   }
-  readLeft = 0;
+  markRead();
   syncUI();
 }
 
