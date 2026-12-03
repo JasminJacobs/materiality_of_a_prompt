@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Materiality of a Prompt — styles
+
+   Desktop: the Figma frame "Design2" (1512 × 982), drawn as one artboard
+   scaled to the window:
+     --ux, --uy   1 Figma px horizontally / vertically: positions stretch
+     --u          the smaller of the two: type and glyphs keep their shape
+   Mobile (≤ 700 px): the Figma frame "Mobile", 402 wide; the page scrolls.
+   See the end of this file.
+   ========================================================================== */
+
+@font-face { font-family: "MonkeyMono"; src: url("../fonts/MonkeyMono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "MonkeyMono"; src: url("../fonts/MonkeyMono-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --ux: calc(100vw / 1512);
+  --uy: calc(100vh / 982);
+  --u: min(var(--ux), var(--uy));
+
+  /* colours: white = certain, cyan = uncertain, pink = no data */
+  --bg: #252525;
+  --dark: #262626;          /* Figma variable "Dark": map, buttons */
+  --line: #3a3a3a;
+  --certain: #ffffff;
+  --unknown: #3ff9ff;
+  --nodata: #ff3f88;
+  --text: #efefeb;
+  --grey: #6e6e6e;
+  --grey2: #6f6f6f;
+  --muted: #9a9a96;
+  --border: #5a5a5a;        /* like the Swiss border on the map */
+
+  --font: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display: "MonkeyMono", "DM Mono", ui-monospace, monospace;
+  --ease-slow: cubic-bezier(.65, 0, .35, 1);
+  --ease-back: cubic-bezier(.68, -.6, .32, 1.6);   /* easeInOutBack: the caption swap */
+
+  /* the access icons (Figma glyphs) on the squares of the counter */
+  --ico-shared: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2.5 -3 19.6 21'%3E%3Cpath d='M2.00879 7.55298V7.66626C2.00879 9.1528 2.52965 10.4119 3.57227 11.4436C4.61502 12.4753 5.87968 12.9913 7.36621 12.9915C7.83214 12.9915 8.28773 12.9309 8.73145 12.8088C9.14818 12.6942 9.55391 12.5233 9.95117 12.301L8.95996 11.3098C8.71726 11.4249 8.47062 11.514 8.21875 11.5745C7.94033 11.6413 7.65575 11.675 7.36621 11.675C6.24221 11.6749 5.28768 11.2851 4.50293 10.5061C3.71801 9.72675 3.3252 8.77957 3.3252 7.66626V7.52954L4.39941 8.60376L5.32129 7.68286L3.59961 5.96118L2.66602 5.02759L0.0117188 7.68286L0.933594 8.60474L2.00879 7.52954ZM11.9697 5.01294C12.4273 5.79799 12.6582 6.68153 12.6582 7.66626V7.80298L13.7334 6.72778L14.6543 7.64966L12 10.3049L9.34473 7.64966L10.2656 6.72778L11.3418 7.80298V7.66626C11.3418 7.05871 11.2231 6.50156 10.9893 5.99341L11.9697 5.01294ZM10.1582 3.14087L11.8789 4.86157L11.9658 5.00415L10.9854 5.98462C10.791 5.56509 10.5181 5.17892 10.1641 4.82739C9.37915 4.04807 8.42416 3.65845 7.2998 3.65845C7.01043 3.65846 6.72651 3.69129 6.44824 3.75806C6.1717 3.82443 5.90024 3.92365 5.63477 4.05591L4.64648 3.06763C5.06515 2.82623 5.49513 2.64577 5.93555 2.52466C6.34876 2.41103 6.77163 2.35278 7.2041 2.34497C8.30 2.33 9.3 2.6 10.1582 3.14087Z' fill='%23252525'/%3E%3C/svg%3E");
+  --ico-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -4 19.6 21'%3E%3Cpath d='M3.80957 3.00586C4.4667 3.00587 5.02708 3.23706 5.49023 3.7002C5.95338 4.16334 6.18455 4.72374 6.18457 5.38086V6.33301H6.19043V6.33887H6.66699C6.92711 6.33894 7.14966 6.43194 7.33496 6.61719C7.52036 6.80259 7.61328 7.02582 7.61328 7.28613V12.0479C7.61323 12.308 7.52028 12.5305 7.33496 12.7158C7.14964 12.9011 6.92717 12.9941 6.66699 12.9941H0.952148C0.691935 12.9941 0.469525 12.9012 0.28418 12.7158C0.0988346 12.5305 0.00591455 12.3081 0.00585938 12.0479V7.28613C0.00585938 7.02582 0.0987791 6.80259 0.28418 6.61719C0.469493 6.43195 0.692011 6.33892 0.952148 6.33887H1.42871V6.33301H1.43457V5.38086C1.43459 4.72374 1.66576 4.16334 2.12891 3.7002C2.59206 3.23708 3.15245 3.00586 3.80957 3.00586ZM3.80957 8.70801C3.54607 8.70801 3.32043 8.80262 3.13281 8.99023C2.94529 9.17782 2.85156 9.40356 2.85156 9.66699C2.85164 9.93035 2.94527 10.1562 3.13281 10.3438C3.32039 10.5312 3.54616 10.625 3.80957 10.625C4.07298 10.625 4.29875 10.5313 4.48633 10.3438C4.67387 10.1562 4.7675 9.93035 4.76758 9.66699C4.76758 9.40358 4.67382 9.17781 4.48633 8.99023C4.29872 8.80263 4.07305 8.70802 3.80957 8.70801ZM3.80957 3.94629C3.41118 3.94629 3.07188 4.08633 2.79297 4.36523C2.51436 4.64404 2.37502 4.98271 2.375 5.38086V6.33301H2.38086V6.33887H5.23828V6.33301H5.24414V5.38086C5.24412 4.98251 5.10408 4.64412 4.8252 4.36523C4.5463 4.08635 4.20793 3.9463 3.80957 3.94629Z' fill='%23252525'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+
+/* ---------- base ---------- */
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--display);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+a { color: var(--unknown); }
+button, select { font: inherit; color: inherit; }
+
+.cert { color: var(--certain); }
+.unc  { color: var(--unknown); }
+.nod  { color: var(--nodata); }
+
+.code   { color: var(--unknown); }
+.code.c { color: var(--certain); }
+.code.n { color: var(--nodata); }
+
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.chip:focus-visible, select:focus-visible, canvas:focus-visible, .scene:focus-visible, .more:focus-visible {
+  outline: 1px solid var(--unknown);
+  outline-offset: 2px;
+}
+
+
+/* ---------- the artboard: every direct child is placed absolutely ---------- */
+
+.app {
+  position: relative;
+  width: calc(1512 * var(--ux));
+  height: calc(982 * var(--uy));
+  margin: 0 auto;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+  letter-spacing: 0;
+}
+.app > * { position: absolute; }
+
+
+/* ---------- title (outlined text from Figma; title-mob is the mobile version) ---------- */
+
+.title-art {
+  left: 0; top: 0;
+  width: calc(1512 * var(--ux));
+  height: calc(421 * var(--uy));
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.title-mob { display: none; }
+
+
+/* ---------- caption (and the intro text) ---------- */
+
+#caption {
+  left: calc(21 * var(--ux));
+  top: calc(134 * var(--uy));
+  width: calc(721 * var(--ux));
+  margin: 0;
+  color: var(--certain);
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transition:
+    top 1.2s var(--ease-slow), width 1.2s var(--ease-slow),
+    font-size 1.2s var(--ease-slow), line-height 1.2s var(--ease-slow),
+    opacity .55s var(--ease-back), filter .55s var(--ease-back),
+    text-shadow .55s var(--ease-back), transform .55s var(--ease-back);
+}
+/* a caption leaves in a quick bright glow, blurring away; the next one arrives the same way in reverse */
+#caption.cap-out {
+  opacity: 0;
+  filter: blur(12px) brightness(2.6);
+  text-shadow: 0 0 14px #fff, 0 0 30px var(--unknown);
+  transform: scale(1.08);
+}
+body.intro #caption { width: calc(654 * var(--ux)); }
+.cap-u { color: var(--unknown); }
+.cap-n { color: var(--nodata); }
+/* [[words]] in a caption, outlined like the chip they belong to */
+.cap-chip {
+  border: calc(0.747 * var(--u)) solid #ffffff;
+  padding: 0 calc(4 * var(--u));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ◀ ▶ under the intro text (Design4: triangles flush with the text edges); JS sets their top */
+.intro-nav { display: none; left: 0; top: 0; z-index: 5; }
+body.intro .intro-nav { display: block; }
+.intro-nav button {
+  position: absolute;
+  top: calc(593 * var(--uy));
+  width: calc(122 * var(--ux));
+  height: calc(32 * var(--u));
+  padding: 0;
+  opacity: 0;
+  background: var(--dark);
+  border: calc(1.247 * var(--u)) solid var(--dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: top 1s var(--ease-slow), opacity .5s;
+}
+.intro-nav button.placed { opacity: 1; }
+.intro-nav button svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.intro-nav button:disabled { opacity: .3; cursor: default; }
+#introPrev { left: calc(27 * var(--ux)); justify-content: flex-start; }
+#introNext { left: calc(544 * var(--ux)); justify-content: flex-end; }
+
+
+/* ---------- the three choices: place, connection, provider ---------- */
+
+.choices {
+  left: calc(20 * var(--ux));
+  top: calc(7 * var(--uy));
+  z-index: 5;
+  display: flex;
+  gap: calc(32 * var(--u));
+  align-items: flex-start;
+  transition: top 1s var(--ease-slow);
+}
+/* during the intro slide "choose" the choices sit under the text (JS sets their top) */
+body.choose .choices { width: calc(654 * var(--ux)); flex-wrap: wrap; row-gap: calc(18 * var(--u)); }
+.step { display: flex; flex-direction: column; gap: calc(5.975 * var(--u)); }
+.step-label { color: var(--unknown); white-space: pre; }
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: calc(5.975 * var(--u));
+  width: calc(190 * var(--ux));
+  height: calc(25 * var(--u));
+  border-bottom: calc(0.747 * var(--u)) solid var(--certain);
+  padding-bottom: calc(5.975 * var(--u));
+}
+.place svg { width: calc(13.44 * var(--u)); height: calc(13.44 * var(--u)); flex: none; }
+.place select { appearance: none; background: transparent; border: 0; padding: 0; width: 100%; color: var(--certain); cursor: pointer; }
+.place select option { background: var(--bg); }
+
+.chips { display: flex; flex-wrap: wrap; gap: calc(4.481 * var(--u)) calc(11.95 * var(--u)); }
+.chip {
+  background: transparent;
+  border: calc(0.747 * var(--u)) solid #000000;
+  border-radius: 0;
+  color: #000000;
+  padding: calc(1.494 * var(--u)) calc(5.975 * var(--u));
+  cursor: pointer;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+}
+.chip:hover { border-color: var(--certain); color: var(--certain); }
+body.choose .chip:not([aria-pressed="true"]) { color: #9a9a9a; border-color: #6f6f6f; }
+body.choose .chip:not([aria-pressed="true"]):hover { color: var(--certain); border-color: var(--certain); }
+.chip[aria-pressed="true"] { border-color: var(--certain); color: var(--certain); box-shadow: 0 0 calc(7.469 * var(--u)) rgba(255, 255, 255, 0.15); }
+
+
+/* ---------- the map ---------- */
+
+.stage {
+  left: calc(22 * var(--ux));
+  top: calc(186 * var(--uy));
+  width: calc(1174 * var(--ux));
+  height: calc(684 * var(--uy));
+  z-index: 1;
+  overflow: hidden;
+  background: var(--dark);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.4s var(--ease-slow);
+}
+body.intro .stage { clip-path: inset(0 0 0 56.9%); }   /* Design4: map visible from x 690 */
+.stage > * { position: absolute; }
+.stage canvas { inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.stage canvas.dragging { cursor: grabbing; }
+
+/* legend next to your square in the close-up */
+.sqlegend {
+  left: 0; top: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: calc(34 * var(--u)) auto;
+  gap: calc(6 * var(--u)) calc(6 * var(--u));
+  align-items: center;
+  pointer-events: none;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+.sqlegend.hide { opacity: 0; }
+.sqlegend svg { width: calc(28 * var(--u)); height: calc(28 * var(--u)); }
+.sqlegend .nm { font-size: calc(16.82 * var(--u)); line-height: 1.1; color: var(--certain); white-space: pre; }
+.sqlegend .vl {
+  grid-column: 1 / span 2;
+  justify-self: start;
+  width: calc(97 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  margin-bottom: calc(10 * var(--u));
+  background: var(--bg);
+  color: var(--certain);
+  font-size: calc(16.65 * var(--u));
+  line-height: calc(24 * var(--u));
+  text-align: right;
+}
+
+.scale {
+  right: calc(16 * var(--ux));
+  bottom: calc(14 * var(--uy));
+  z-index: 2;
+  color: var(--grey);
+  font-family: var(--font);
+  font-size: calc(10 * var(--u));
+  text-align: right;
+  pointer-events: none;
+}
+.scale i { display: block; height: 0; border-top: 1px solid var(--grey); margin: 3px 0 0 auto; }
+
+
+/* ---------- scene tabs: 1 Public Enter · 2 Shared Exchange · 3 Private Enclosure ---------- */
+
+.scenes {
+  left: calc(807 * var(--ux));
+  top: calc(137 * var(--uy));
+  height: calc(49 * var(--uy));
+  z-index: 4;
+  display: flex;
+  gap: calc(6.433 * var(--u));
+}
+.scene {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: calc(1.608 * var(--u));
+  width: calc(127 * var(--ux));
+  height: 100%;
+  padding: 0 calc(6.433 * var(--u)) 0 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+  text-align: left;
+  color: var(--certain);
+}
+.scene .num { flex: none; width: calc(15 * var(--u)); background: #ffffff; color: var(--dark); text-align: center; font-size: calc(14 * var(--u)); }
+.scene .lab { padding: calc(2 * var(--u)) calc(6.433 * var(--u)) 0; white-space: pre; }
+/* progress = a white copy of the tab, revealed left to right (added and updated in JS) */
+.scene .prog {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: inherit;
+  padding: inherit;
+  background: #ffffff;
+  color: var(--dark);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+}
+
+
+/* ---------- buttons over the map (Design5): prev / next / play, zoom, reveal ---------- */
+
+.nb {
+  position: absolute;
+  z-index: 4;
+  height: calc(27 * var(--u));
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) #3d3d3d;
+  color: #fff;
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+}
+.nb:hover { background: #3a3a3a; }
+.nb svg { width: calc(20.2 * var(--u)); height: calc(20.2 * var(--u)); }
+.mapnav, .zoom { left: 0; top: 0; z-index: 4; }
+body.intro .mapnav, body.intro .zoom { opacity: 0; pointer-events: none; }
+
+#stagePrev { left: calc(26 * var(--ux)); top: calc(190 * var(--uy)); width: calc(61 * var(--ux)); }
+#stageNext { left: calc(92 * var(--ux)); top: calc(190 * var(--uy)); width: calc(61 * var(--ux)); }
+#play { left: calc(26 * var(--ux)); top: calc(222 * var(--uy)); width: calc(127 * var(--ux)); padding: 0 calc(11.2 * var(--u)); }
+#zoomOut, #zoomIn { top: calc(840 * var(--uy)); width: calc(61 * var(--ux)); font-size: calc(32 * var(--u)); font-weight: 400; }
+#zoomOut { left: calc(26 * var(--ux)); }
+#zoomIn { left: calc(92 * var(--ux)); }
+
+/* "Reveal traces of uncertainty": only in stage 3, once the map shows the world */
+.reveal { left: calc(805 * var(--ux)); top: calc(194 * var(--uy)); width: calc(383 * var(--ux)); transition: opacity .4s; }
+.reveal[aria-pressed="true"] { color: var(--unknown); }
+body:not(.st3) .reveal { opacity: 0; pointer-events: none; }
+
+
+/* ---------- right column: legends, squares counter (1 square = 25 km), tally ---------- */
+
+.acclegend {
+  left: calc(1210 * var(--ux));
+  top: calc(135 * var(--uy));
+  width: calc(190 * var(--ux));
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(16 * var(--u));
+  color: var(--grey);
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+}
+.acclegend span { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); white-space: nowrap; }
+.acclegend .br { flex-basis: 100%; }
+.acclegend i { width: calc(8 * var(--u)); height: calc(9 * var(--u)); background: #cbcbcb; margin-right: calc(2 * var(--u)); }
+.acclegend svg { height: calc(13 * var(--u)); width: auto; }
+
+.kmkey {
+  right: calc(27 * var(--ux));
+  top: calc(135 * var(--uy));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  color: var(--grey);
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+}
+.kmkey i { width: calc(11 * var(--u)); height: calc(11 * var(--u)); background: var(--unknown); }
+
+#counter {
+  left: calc(1210 * var(--ux));
+  top: calc(186 * var(--uy));
+  width: calc(275 * var(--ux));
+  height: calc(502 * var(--uy));   /* refitted in JS so it ends above the tally */
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: calc(4 * var(--u));
+}
+/* one group per cable type: its name, then a row of squares */
+.cgw { width: 100%; position: relative; }
+.cgw > .gl {
+  display: block;
+  margin-bottom: calc(3 * var(--u));
+  text-align: right;
+  color: var(--grey);
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+  white-space: nowrap;
+}
+.cgw.inline > .gl { margin-bottom: calc(-17 * var(--u)); }   /* a short row shares its line with the name */
+.cg { display: flex; flex-wrap: wrap; gap: calc(1.484 * var(--u)); align-items: center; }
+.cg svg { display: block; margin-right: calc(var(--sq, 22px) * -0.19); height: calc(var(--sq, 22px) * 1.05); width: auto; }
+/* one square: class = access (pub / sh / pr) + certainty (c / u / n); --sq is set in JS.
+   The certainty colour in three strengths: public 40 %, shared 60 %, private 80 %. */
+.cg i { --a: var(--unknown); display: block; width: var(--sq, 22px); height: var(--sq, 22px); }
+.cg i.c { --a: var(--certain); }
+.cg i.u { --a: var(--unknown); }
+.cg i.n { --a: var(--nodata); }
+.cg i.pub { background: color-mix(in srgb, var(--a) 40%, var(--dark)); }
+.cg i.sh  { background: var(--ico-shared) center / 86% no-repeat, color-mix(in srgb, var(--a) 60%, var(--dark)); }
+.cg i.pr  { background: var(--ico-lock) center / 86% no-repeat, color-mix(in srgb, var(--a) 80%, var(--dark)); }
+
+#tally {
+  left: calc(1210 * var(--ux));
+  bottom: calc(112 * var(--uy));    /* ends with the map at y 870 */
+  width: calc(275 * var(--ux));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+  letter-spacing: -0.005em;
+}
+#tally h2 {
+  margin: 0 0 calc(6 * var(--u));
+  width: calc(190 * var(--u));
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+  color: var(--unknown);
+}
+#tally .row > span:first-child { white-space: nowrap; }
+#tally .row.gap { margin-top: calc(10 * var(--u)); }
+#tally .big { font-size: calc(34.544 * var(--u)); line-height: calc(24.1 * var(--u)); white-space: nowrap; }
+#tally .row:has(#c-tot) { grid-template-columns: 1fr; gap: 0; }
+#tally .row:has(#c-kg) { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: calc(10 * var(--u)); }
+#tally .row:has(#c-kg) .v { margin-left: auto; }
+#tally .more { position: absolute; right: 0; bottom: calc(-88 * var(--uy)); margin: 0; font-size: calc(12 * var(--u)); padding: calc(3 * var(--u)) calc(8 * var(--u)); }
+
+.row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; font-variant-numeric: tabular-nums; }
+.row .v { text-align: right; }
+
+.more {
+  align-self: flex-end;
+  margin-top: calc(6 * var(--u));
+  padding: calc(1.494 * var(--u)) calc(5.975 * var(--u));
+  background: transparent;
+  border: calc(0.747 * var(--u)) solid var(--grey);
+  color: var(--grey);
+  cursor: pointer;
+  font-size: calc(8.562 * var(--u));
+}
+.more[aria-expanded="true"] { border-color: var(--certain); color: var(--certain); }
+
+
+/* ---------- card over the map (Design5 "Data Window"): a data centre or a path ---------- */
+/* bottom right of the map; label column 128, rows 4 apart, labels sit on the last line of their value */
+
+.dccard {
+  right: calc(3 * var(--ux));
+  bottom: calc(5 * var(--uy));
+  width: calc(562 * var(--ux));
+  max-height: calc(100% - 120 * var(--u));
+  overflow-y: auto;
+  z-index: 3;
+  padding: calc(8 * var(--u));
+  background: var(--dark);
+  border: 0.8px solid var(--border);
+  color: #fff;
+  font-weight: 500;
+  font-size: calc(14 * var(--u));
+  line-height: calc(17 * var(--u));
+}
+.dccard[hidden] { display: none; }
+.dccard dl { display: grid; grid-template-columns: calc(128 * var(--u)) 1fr; row-gap: calc(4 * var(--u)); margin: 0; align-items: end; }
+.dccard dt { color: var(--grey); padding-right: calc(10 * var(--u)); }
+.dccard dd { margin: 0; color: #fff; }
+.dccard dd.tt { font-size: calc(16.65 * var(--u)); line-height: calc(17 * var(--u)); padding-right: calc(40 * var(--u)); }
+.dccard dd.gry { color: var(--grey); }
+.dccard a { color: inherit; }
+.dccard .x {
+  position: absolute;
+  top: calc(1 * var(--u));
+  right: calc(2 * var(--u));
+  width: calc(37.4 * var(--u));
+  height: calc(27 * var(--u));
+  padding: 0;
+  background: var(--dark);
+  border: 0;
+  color: #fff;
+  font-weight: 500;
+  font-size: calc(24 * var(--u));
+  line-height: 1;
+  cursor: pointer;
+}
+
+
+/* ---------- "Details and sources" panel ---------- */
+
+.details {
+  top: calc(52 * var(--uy));
+  right: calc(16 * var(--ux));
+  bottom: calc(40 * var(--uy));
+  width: min(380px, 40%);
+  z-index: 3;
+  overflow-y: auto;
+  padding: 14px;
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(37, 37, 37, 0.96);
+  border: 1px solid var(--line);
+  font-family: var(--font);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.details.open { display: flex; }
+.details h2 { margin: 0 0 8px; font-weight: 400; font-size: 13px; letter-spacing: 0.06em; }
+.details h2.sub { margin-top: 8px; }
+.details section { display: flex; flex-direction: column; gap: 6px; }
+.details .row { font-size: 12px; }
+.meter { height: 6px; background: var(--line); position: relative; }
+.meter i { position: absolute; top: 0; bottom: 0; background: var(--certain); }
+.split { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 11px; }
+details summary { cursor: pointer; color: var(--unknown); }
+details ul { padding-left: 16px; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: 11px; }
+
+
+/* ---------- footer: "Reading the data" and the hint ---------- */
+
+footer {
+  left: calc(19 * var(--ux));
+  top: calc(891 * var(--uy));
+  width: calc(1466 * var(--ux));
+  display: grid;
+  grid-template-columns: calc(586 * var(--ux)) calc(586 * var(--ux));
+  gap: 0;
+  align-items: start;
+}
+footer .keys { display: flex; gap: calc(16 * var(--u)); }
+footer .fh { color: var(--grey2); margin-bottom: calc(5 * var(--u)); }
+footer .hint { color: var(--grey2); padding-right: calc(19 * var(--u)); }
+.legend { display: grid; grid-template-columns: calc(25.92 * var(--u)) auto; gap: 0 calc(7.625 * var(--u)); align-items: center; }
+.legend > span { line-height: calc(17 * var(--u)); white-space: nowrap; }
+.sq { width: calc(7.625 * var(--u)); height: calc(7.625 * var(--u)); background: var(--certain); }
+.sq.sh { background: var(--unknown); }
+.sq.pr { background: var(--nodata); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+
+/* ==========================================================================
+   Mobile: Figma frame "Mobile", 402 wide, the page scrolls.
+   Everything under the caption moves with it: JS sets
+     --dy   caption height − 68 (the caption grows from 4 to 10 lines)
+     --fy   top of "Reading the data", just under the tally
+     --hy   top of the hint
+   ========================================================================== */
+
+@keyframes title-drift {
+  0%   { translate: 0 0; }
+  23%  { translate: calc(5 * var(--u)) calc(-3 * var(--u)); }
+  51%  { translate: calc(-3 * var(--u)) calc(-6 * var(--u)); }
+  77%  { translate: calc(-6 * var(--u)) calc(2 * var(--u)); }
+  100% { translate: 0 0; }
+}
+
+@media (max-width: 700px) {
+  :root { --ux: calc(100vw / 402); --uy: var(--ux); --u: var(--ux); }
+  html, body { height: auto; }
+  body { overflow-x: hidden; overflow-y: auto; }
+  .app { width: calc(402 * var(--u)); height: calc(var(--fy, calc(948 * var(--u))) + 610 * var(--u)); overflow: clip; }
+
+  /* the title floats */
+  .title-art { display: none; }
+  .title-mob {
+    display: block;
+    position: absolute;
+    left: calc(-129.8 * var(--u));
+    top: calc(-77.7 * var(--u));
+    width: calc(699.05 * var(--u));
+    height: calc(486.68 * var(--u));
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+    animation: title-drift 9s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) { .title-mob { animation: none; } }
+
+  .choices, body.choose .choices {
+    left: calc(16 * var(--u));
+    top: calc(28.7 * var(--u)) !important;
+    width: calc(385 * var(--u));
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: calc(18 * var(--u));
+  }
+  .choices .step { width: calc(192.5 * var(--u)); }
+  .choices .step:nth-child(3) { width: 100%; }
+  .choices .step:nth-child(2) .step-label { white-space: normal; width: calc(130 * var(--u)); }
+  .place { width: calc(170 * var(--u)); }
+
+  #caption, body.intro #caption {
+    left: calc(17 * var(--u));
+    top: calc(278 * var(--u));
+    width: calc(365 * var(--u));
+    min-height: calc(68 * var(--u));
+    max-height: calc(170 * var(--u));
+    overflow: hidden;
+  }
+  body.intro #caption { font-size: calc(14 * var(--u)); line-height: calc(17 * var(--u)); }
+  #play, #stagePrev, #stageNext, .intro-nav button, .scenes, .stage, #zoomOut, #zoomIn, .reveal, #tally {
+    transition: top .7s var(--ease-slow);
+  }
+
+  /* play · back · forward: one row between the text and the stage tabs */
+  #play      { left: calc(15 * var(--u));  top: calc(360 * var(--u) + var(--dy, 0px)); width: calc(182 * var(--u)); height: calc(27 * var(--u)); }
+  #stagePrev { left: calc(201 * var(--u)); top: calc(360 * var(--u) + var(--dy, 0px)); width: calc(88 * var(--u));  height: calc(27 * var(--u)); }
+  #stageNext { left: calc(293 * var(--u)); top: calc(360 * var(--u) + var(--dy, 0px)); width: calc(88 * var(--u));  height: calc(27 * var(--u)); }
+  .intro-nav button, .intro-nav button.placed { top: calc(360 * var(--u) + var(--dy, 0px)); height: calc(27 * var(--u)); width: calc(88 * var(--u)); justify-content: center; }
+  .intro-nav button:not(:disabled) { opacity: 1; }
+  #introPrev { left: calc(201 * var(--u)); }
+  #introNext { left: calc(293 * var(--u)); }
+
+  .scenes { left: calc(20 * var(--u)); top: calc(401 * var(--u) + var(--dy, 0px)); height: calc(42 * var(--u)); gap: calc(6 * var(--u)); }
+  body.intro .scenes { visibility: hidden; }
+  .scene { width: calc(117 * var(--u)); }
+
+  .stage { left: calc(20 * var(--u)); top: calc(444 * var(--u) + var(--dy, 0px)); width: calc(364 * var(--u)); height: calc(276 * var(--u)); }
+  body.intro .stage { clip-path: none; }
+  #zoomOut, #zoomIn { top: calc(689 * var(--u) + var(--dy, 0px)); width: calc(27 * var(--u)); }
+  #zoomOut { left: calc(24 * var(--u)); }
+  #zoomIn { left: calc(55 * var(--u)); }
+  .reveal { left: calc(24 * var(--u)); top: calc(448 * var(--u) + var(--dy, 0px)); width: calc(356 * var(--u)); }
+
+  /* the numbers: full width, label left, value right */
+  #tally { left: calc(20 * var(--u)); top: calc(747 * var(--u) + var(--dy, 0px)); bottom: auto; width: calc(364 * var(--u)); padding-top: calc(41 * var(--u)); gap: calc(4 * var(--u)); }
+  #tally h2 { position: absolute; left: calc(-2 * var(--u)); top: 0; width: calc(363 * var(--u)); margin: 0; }
+  #tally h2 br { display: none; }
+  #tally .big { font-size: calc(34.5 * var(--u)); line-height: calc(34 * var(--u)); }
+  #tally .row:has(#c-tot), #tally .row:has(#c-kg) { display: grid; grid-template-columns: auto 1fr; align-items: start; }
+  #tally .row:has(#c-tot) > span:first-child, #tally .row:has(#c-kg) > span:first-child { padding-top: calc(4 * var(--u)); }
+  #tally .more { position: static; align-self: flex-end; margin-top: calc(6 * var(--u)); }
+
+  /* "Reading the data" and the keys, under the numbers */
+  footer { left: calc(20 * var(--u)); top: var(--fy, calc(948 * var(--u))); width: calc(364 * var(--u)); display: block; }
+  footer .keys { display: block; width: calc(260 * var(--u)); }
+  footer .legend span { white-space: normal; }
+  footer .hint { position: absolute; left: 0; top: var(--hy, calc(502 * var(--u))); width: calc(364 * var(--u)); padding: 0; }
+  .acclegend { left: auto; right: calc(20 * var(--u)); top: calc(var(--fy, calc(948 * var(--u))) + 24 * var(--u)); width: calc(80 * var(--u)); flex-direction: column; align-items: flex-start; }
+  .kmkey { right: calc(20 * var(--u)); top: calc(var(--fy, calc(948 * var(--u))) + 146 * var(--u)); }
+
+  /* the cables: squares run the whole width; the name floats right and the row breaks before it */
+  #counter { left: calc(20 * var(--u)); top: calc(var(--fy, calc(948 * var(--u))) + 172 * var(--u)); width: calc(364 * var(--u)); height: calc(330 * var(--u)) !important; display: block; }
+  .cgw { margin-bottom: calc(6 * var(--u)); }
+  .cgw > .gl, .cgw.inline > .gl { float: right; margin: 0 0 calc(3 * var(--u)) calc(10 * var(--u)); }
+  .cg { display: block; line-height: 0; }
+  .cg i, .cg svg { display: inline-block; vertical-align: top; margin: 0 calc(1.484 * var(--u)) calc(1.484 * var(--u)) 0; }
+
+  .dccard { left: calc(4 * var(--u)); right: calc(4 * var(--u)); bottom: calc(4 * var(--u)); width: auto; max-height: calc(100% - 40 * var(--u)); }
+  .dccard dl { grid-template-columns: calc(110 * var(--u)) 1fr; }
+}
