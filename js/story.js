@@ -6,8 +6,7 @@
 // is due. A caption is shown once the one before it has been read (readTime).
 //   flow   the caption is read while the map moves on (the dive, the line, a flight)
 //   else   the animation stops until the caption has been read (something was reached)
-//   wait   a flow caption that still stops the map until the caption before it has been read,
-//          so it appears where it belongs (the landing in Bilbao)
+//   wait   a flow caption that still stops the map until the caption before it has been read
 // A cue without id is an empty slide: no new text, only a stop for prev / next.
 // Intro cues show the intro layout.
 // =============================================================================
@@ -50,7 +49,7 @@ function buildCues() {
     const start = GHOST_START[2], p = selectedPath(), out = outboundLegs(p.sched), lastOut = out[out.length - 1];
     const arrived = start + lastOut.t0 + lastOut.d;
     cue(0, "s31", flow);                                            // the flight to the first landing
-    if (p.via.length && p.via[0].startsWith("Cable landing")) cue(start + out[0].t0 + out[0].d, "s32", { flow: true, wait: true });   // landing, then across the sea
+    if (p.via.length && p.via[0].startsWith("Cable landing")) cue(start + out[0].t0 + out[0].d, "s32", flow);   // across the sea: starts while the text before is still read
     // empty slides: each further hop (the sea crossing, the way to the data centre) and the way back can be jumped to
     out.slice(1).forEach(l => cue(start + l.t0, null));
     const firstBack = p.sched.legs.find(l => l.back);
